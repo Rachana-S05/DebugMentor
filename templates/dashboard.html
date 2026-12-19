@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My progress - DebugMentor{% endblock %}
+{% block page %}dashboard{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="card-head"><h2>My debugging progress</h2></div>
+  <div class="stats">
+    <div><b id="s-total">0</b><span>Total attempts</span></div>
+    <div><b id="s-ok">0</b><span>Successful</span></div>
+    <div><b id="s-fail">0</b><span>Errors</span></div>
+    <div><b id="s-err">-</b><span>Most common error</span></div>
+    <div><b id="s-concept">-</b><span>Most frequent concept</span></div>
+  </div>
+</section>
+<div class="grid two">
+  <section class="card"><h2>Learning insights</h2><ul id="insights" class="plain"></ul></section>
+  <section class="card"><h2>Errors by type</h2><ul id="err-bars" class="bars"></ul></section>
+  <section class="card"><h2>Concepts involved</h2><ul id="concept-bars" class="bars"></ul></section>
+  <section class="card"><h2>Recent attempts</h2><ul id="recent" class="attempts"></ul></section>
+</div>
+{% endblock %}

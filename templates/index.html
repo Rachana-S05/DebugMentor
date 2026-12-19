@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block page %}practice{% endblock %}
+{% block content %}
+<div class="grid">
+  <section class="card editor-card">
+    <div class="card-head">
+      <h2>Python editor</h2>
+      <div class="actions">
+        <button id="clear-code" class="btn ghost" type="button">Clear editor</button>
+        <button id="run" class="btn primary" type="button">Run code</button>
+      </div>
+    </div>
+    <div class="editor">
+      <pre id="gutter" aria-hidden="true">1</pre>
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"
+        aria-label="Python code">numbers = [10, 20, 30]
+print(numbers[5])</textarea>
+    </div>
+    <p class="hint-line">Tab indents. Ctrl+Enter runs your code.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Output</h2>
+      <button id="clear-output" class="btn ghost" type="button">Clear output</button></div>
+    <pre id="output" class="output muted">Run your code to see the result here.</pre>
+  </section>
+
+  <section class="card feedback" id="feedback" hidden>
+    <div class="card-head"><h2>What went wrong</h2></div>
+    <dl class="facts">
+      <div><dt>Error type</dt><dd id="fb-type"></dd></div>
+      <div><dt>Line</dt><dd id="fb-line"></dd></div>
+      <div><dt>Message</dt><dd id="fb-msg"></dd></div>
+      <div><dt>Related concept</dt><dd id="fb-concept"></dd></div>
+    </dl>
+    <div id="fb-code-wrap"><h3>Line that failed</h3><pre id="fb-code" class="snippet"></pre></div>
+    <div id="ai-block">
+      <h3>Explanation</h3><p id="fb-explain"></p>
+      <h3>Hints</h3>
+      <ol id="hints" class="hints"></ol>
+      <div class="actions">
+        <button id="hint2" class="btn" type="button">Show Level 2</button>
+        <button id="hint3" class="btn" type="button" disabled>Show Level 3</button>
+        <button id="try-again" class="btn primary" type="button">Try again</button>
+      </div>
+    </div>
+    <p id="ai-down" class="notice" hidden>AI feedback is currently unavailable. The Python execution result is shown above.</p>
+    <div class="actions" id="retry-only" hidden>
+      <button id="try-again-2" class="btn primary" type="button">Try again</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Recent attempts</h2><a href="/history">See all</a></div>
+    <ul id="recent" class="attempts"><li class="muted">No attempts yet.</li></ul>
+  </section>
+</div>
+{% endblock %}

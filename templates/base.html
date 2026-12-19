@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}DebugMentor{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="{% block page %}{% endblock %}">
+<header class="top">
+  <a class="brand" href="/"><span class="mark">&lt;/&gt;</span> DebugMentor</a>
+  <nav>
+    <a href="/">Practice</a>
+    <a href="/history">Attempt history</a>
+    <a href="/dashboard">My progress</a>
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
